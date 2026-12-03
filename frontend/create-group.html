@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>document.documentElement.classList.add("live-data-loading");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Study Group Finder - Create Group</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        html.live-data-loading body > * { visibility: hidden; }
+        html.live-data-loading body::before { content: "Loading your data..."; visibility: visible; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #f5f7fb; color: #17346b; font: 700 18px Inter, sans-serif; z-index: 9999; }
         * {
             box-sizing: border-box;
         }
@@ -616,16 +619,16 @@
                 { course_id: 11, course_code: "CS 514", course_name: "Database Theory and Implementation" },
                 { course_id: 16, course_code: "CS 576", course_name: "Computer Networks and Distributed Systems" }
             ],
-            major_preferences: ["Any major welcome", "Computer Science", "Computer Engineering", "Mathematics"], // TODO: not in database yet
-            gender_preferences: ["No gender preference", "Female only", "Male only"], // TODO: not in database yet
-            study_habits: ["Collaborative problem solving", "Silent study", "Exam prep", "Project based"], // TODO: not in database yet
+            major_preferences: ["Any major welcome", "Computer Science", "Computer Engineering", "Mathematics"],
+            gender_preferences: ["No gender preference", "Female only", "Male only"],
+            study_habits: ["Collaborative problem solving", "Silent study", "Exam prep", "Project based"],
             days: ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"],
             min_capacity: 2,
             max_capacity: 12
         };
 
         var newGroup = {
-            access_type: "open", // TODO: not in database yet, Phase 1 is open only
+            access_type: "open",
             meeting_format: "in_person",
             days: ["wednesday"]
         };
@@ -831,12 +834,11 @@
                 meeting_times: meetingTimes
             };
 
-            // TODO: send group to the backend (POST /api/groups) when its connected
-            showMessage(group.group_name + " is ready. Saving isn't connected to the backend yet.", "success");
+            showMessage(group.group_name + " is ready. Start Flask and refresh to save it.", "success");
         }
 
         setupForm();
     </script>
-    <script src="database-connect.js?v=12"></script>
+    <script src="database-connect.js?v=21"></script>
 </body>
 </html>

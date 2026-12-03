@@ -39,6 +39,12 @@ mysql -h 127.0.0.1 -u root -prootpass study_group_finder < database/study_group_
 mysql -h 127.0.0.1 -u root -prootpass study_group_finder < database/study_group_finder_sample_data.sql
 ```
 
+For a database created with an earlier version of this project, do not reload the sample data. Run this migration once:
+
+```bash
+mysql -h 127.0.0.1 -u root -prootpass study_group_finder < database/upgrade_existing_database.sql
+```
+
 ## Start the Flask backend
 
 ```bash

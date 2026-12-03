@@ -4,9 +4,9 @@
 
 Use MySQL Server 8.0 or the Docker command documented in `backend/README.md`.
 
-## 2. Import the database
+## 2. Import or upgrade the database
 
-From the project root:
+If this is a fresh database, run:
 
 ```bash
 mysql -h 127.0.0.1 -u root -p study_group_finder < database/study_group_finder_schema.sql
@@ -14,6 +14,14 @@ mysql -h 127.0.0.1 -u root -p study_group_finder < database/study_group_finder_s
 ```
 
 Run the sample data only once on a fresh database.
+
+If you already used the earlier project version, keep your existing data and run only:
+
+```bash
+/usr/local/mysql/bin/mysql -h 127.0.0.1 -P 3306 -u root -p study_group_finder < database/upgrade_existing_database.sql
+```
+
+This adds the group status, admission preferences, and join-request table without deleting existing accounts, courses, or groups.
 
 ## 3. Create the environment file
 
@@ -67,5 +75,17 @@ SELECT * FROM group_meeting_times;
 - Join and leave open groups
 - View groups the student leads or joined
 - Edit basic profile information
+- Dashboard loaded from MySQL
+- Open groups join immediately
+- Approval-required groups create persistent join requests
+- Leaders approve or reject requests
+- Leaders remove members
+- Leaders edit or close groups
+- Admission type, study style, preferences, capacity, and meeting details persist after refresh
 
-The existing Phase 2 preference controls remain visual-only because the current database schema has no preference tables or columns.
+## Quick multi-account test
+
+1. Create Account A and create an **Approval Required** group.
+2. Log out, create Account B, find Account A's group, and click **Request to Join**.
+3. Log back into Account A, open **Join Requests**, and approve Account B.
+4. Refresh the pages. The request decision and membership should still be present because they are stored in MySQL.

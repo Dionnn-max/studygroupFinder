@@ -80,6 +80,12 @@ CREATE TABLE IF NOT EXISTS `study_group_finder`.`study_groups` (
   `meeting_format` ENUM('in_person', 'online', 'hybrid') NOT NULL,
   `meeting_location` VARCHAR(255) NULL,
   `maximum_capacity` INT NOT NULL,
+  `admission_type` ENUM('open', 'approval_required', 'invite_only') NOT NULL DEFAULT 'open',
+  `major_preference` VARCHAR(100) NOT NULL DEFAULT 'Any major welcome',
+  `gender_preference` VARCHAR(100) NOT NULL DEFAULT 'No gender preference',
+  `study_style` VARCHAR(100) NOT NULL DEFAULT 'Collaborative problem solving',
+  `status` ENUM('active', 'closed') NOT NULL DEFAULT 'active',
+  `closed_at` DATETIME NULL,
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`group_id`),
   INDEX `fk_study_groups_course_idx` (`course_id` ASC) VISIBLE,
@@ -122,6 +128,39 @@ CREATE TABLE IF NOT EXISTS `study_group_finder`.`group_members` (
     FOREIGN KEY (`student_id`)
     REFERENCES `study_group_finder`.`students` (`student_id`)
     ON DELETE NO ACTION
+    ON UPDATE NO ACTION)
+ENGINE = InnoDB;
+
+
+-- -----------------------------------------------------
+-- Table `study_group_finder`.`join_requests`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `study_group_finder`.`join_requests` (
+  `request_id` INT NOT NULL AUTO_INCREMENT,
+  `group_id` INT NOT NULL,
+  `student_id` INT NOT NULL,
+  `status` ENUM('pending', 'approved', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
+  `requested_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `decided_at` DATETIME NULL,
+  `decided_by` INT NULL,
+  PRIMARY KEY (`request_id`),
+  UNIQUE INDEX `uq_join_request_group_student` (`group_id` ASC, `student_id` ASC) VISIBLE,
+  INDEX `fk_join_requests_student_idx` (`student_id` ASC) VISIBLE,
+  INDEX `fk_join_requests_decider_idx` (`decided_by` ASC) VISIBLE,
+  CONSTRAINT `fk_join_requests_group`
+    FOREIGN KEY (`group_id`)
+    REFERENCES `study_group_finder`.`study_groups` (`group_id`)
+    ON DELETE CASCADE
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_join_requests_student`
+    FOREIGN KEY (`student_id`)
+    REFERENCES `study_group_finder`.`students` (`student_id`)
+    ON DELETE CASCADE
+    ON UPDATE NO ACTION,
+  CONSTRAINT `fk_join_requests_decider`
+    FOREIGN KEY (`decided_by`)
+    REFERENCES `study_group_finder`.`students` (`student_id`)
+    ON DELETE SET NULL
     ON UPDATE NO ACTION)
 ENGINE = InnoDB;
 

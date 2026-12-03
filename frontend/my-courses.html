@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>document.documentElement.classList.add("live-data-loading");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Study Group Finder - My Courses</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        html.live-data-loading body > * { visibility: hidden; }
+        html.live-data-loading body::before { content: "Loading your data..."; visibility: visible; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #f5f7fb; color: #17346b; font: 700 18px Inter, sans-serif; z-index: 9999; }
         * {
             box-sizing: border-box;
         }
@@ -504,6 +507,6 @@
 
         showCourses();
     </script>
-    <script src="database-connect.js?v=12"></script>
+    <script src="database-connect.js?v=21"></script>
 </body>
 </html>

@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>document.documentElement.classList.add("live-data-loading");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Study Group Finder - My Groups</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        html.live-data-loading body > * { visibility: hidden; }
+        html.live-data-loading body::before { content: "Loading your data..."; visibility: visible; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #f5f7fb; color: #17346b; font: 700 18px Inter, sans-serif; z-index: 9999; }
         * {
             box-sizing: border-box;
         }
@@ -279,91 +282,31 @@
             <div class="row" id="nextUp"></div>
 
             <h2>Groups I Lead</h2>
-            <div class="row" id="leadList"></div>
+            <div class="row" id="leadList">
+                <div class="card wide"><p>Loading your groups...</p></div>
+            </div>
 
             <h2>Groups I Joined</h2>
-            <div class="row" id="joinedList"></div>
+            <div class="row" id="joinedList">
+                <div class="card wide"><p>Loading your groups...</p></div>
+            </div>
         </div>
 
     </div>
 
     <script>
-        // TODO: replace with fetch() calls to the backend. There's no route for the student's groups yet.
         var myGroupsData = {
             student: {
-                student_id: 1,
-                first_name: "Dion",
-                last_name: "Chen",
-                major: "Computer Science"
+                student_id: null,
+                first_name: "",
+                last_name: "",
+                major: ""
             },
-            groups: [
-                {
-                    group_id: 1,
-                    group_name: "CS 576 Study Group",
-                    course_id: 16,
-                    course_code: "CS 576",
-                    course_name: "Computer Networks and Distributed Systems",
-                    meeting_location: "Science Library 204",
-                    meeting_format: "in_person",
-                    member_count: 5,
-                    maximum_capacity: 8,
-                    leader_id: 1,
-                    meeting_times: [
-                        { day_of_week: "wednesday", start_time: "17:30:00", end_time: "19:00:00" }
-                    ]
-                },
-                {
-                    group_id: 5,
-                    group_name: "CS 450 Study Group",
-                    course_id: 7,
-                    course_code: "CS 450",
-                    course_name: "Introduction to Artificial Intelligence",
-                    meeting_location: "Zoom",
-                    meeting_format: "online",
-                    member_count: 4,
-                    maximum_capacity: 6,
-                    leader_id: 1,
-                    meeting_times: [
-                        { day_of_week: "thursday", start_time: "19:00:00", end_time: "20:00:00" }
-                    ]
-                },
-                {
-                    group_id: 2,
-                    group_name: "CS 370 Study Group",
-                    course_id: 6,
-                    course_code: "CS 370",
-                    course_name: "Computer Architecture",
-                    meeting_location: "Tech Hall + Discord",
-                    meeting_format: "hybrid",
-                    member_count: 6,
-                    maximum_capacity: 8,
-                    leader_id: 7,
-                    meeting_times: [
-                        { day_of_week: "tuesday", start_time: "18:00:00", end_time: "20:00:00" }
-                    ]
-                },
-                {
-                    group_id: 3,
-                    group_name: "CS 576 Study Group",
-                    course_id: 16,
-                    course_code: "CS 576",
-                    course_name: "Computer Networks and Distributed Systems",
-                    meeting_location: "Engineering Commons",
-                    meeting_format: "in_person",
-                    member_count: 8,
-                    maximum_capacity: 8,
-                    leader_id: 8,
-                    meeting_times: [
-                        { day_of_week: "saturday", start_time: "11:00:00", end_time: "12:30:00" }
-                    ]
-                }
-            ]
+            groups: []
         };
 
         var dayNames = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
         var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-        document.getElementById("userInfo").innerHTML = myGroupsData.student.first_name + " " + myGroupsData.student.last_name + " &middot; " + myGroupsData.student.major;
 
         function formatDay(day) {
             return day.charAt(0).toUpperCase() + day.substring(1, 3);
@@ -522,9 +465,7 @@
             document.getElementById("joinedList").innerHTML = joinedHtml;
         }
 
-        showNextUp();
-        showGroups();
     </script>
-    <script src="database-connect.js?v=12"></script>
+    <script src="database-connect.js?v=21"></script>
 </body>
 </html>

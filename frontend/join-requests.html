@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <script>document.documentElement.classList.add("live-data-loading");</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Study Group Finder - Join Requests</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        html.live-data-loading body > * { visibility: hidden; }
+        html.live-data-loading body::before { content: "Loading your data..."; visibility: visible; position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #f5f7fb; color: #17346b; font: 700 18px Inter, sans-serif; z-index: 9999; }
         * {
             box-sizing: border-box;
         }
@@ -422,7 +425,7 @@
     </div>
 
     <script>
-        // TODO: join requests are Phase 2. There is no join_requests table in the database yet.
+        // Preview fallback. database-connect.js loads persistent join requests from MySQL.
         var requestsData = {
             student: {
                 student_id: 1,
@@ -660,7 +663,7 @@
         function showDecisions() {
             var html = "";
 
-            // TODO: the backend should only send decisions from the last 7 days
+            // The backend sends pending requests plus decisions from the last 7 days.
             for (var i = requestsData.requests.length - 1; i >= 0; i--) {
                 var r = requestsData.requests[i];
                 if (r.status == "pending") {
@@ -712,7 +715,7 @@
 
             r.status = status;
             r.decided_at = nowText();
-            // TODO: send the decision to the backend when its connected
+            // database-connect.js replaces this handler with the persistent API version.
 
             showRequests();
             showDecisions();
@@ -721,6 +724,6 @@
         showRequests();
         showDecisions();
     </script>
-    <script src="database-connect.js?v=12"></script>
+    <script src="database-connect.js?v=21"></script>
 </body>
 </html>
